@@ -1,0 +1,20 @@
+{
+  "start_url": "./",
+  "display": "browser",
+  "name": "Saulo Silveira · CAIXA",
+  "short_name": "Saulo CAIXA",
+  "background_color": "#001364",
+  "theme_color": "#001364",
+  "icons": [
+    {
+      "src": "assets/icon-caixa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-caixa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
