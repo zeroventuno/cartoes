@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-skin="mattio" data-only="mattio">
+<html lang="pt-BR" data-skin="mattio">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -25,6 +25,9 @@
   @font-face{font-family:"Aileron";src:url(assets/fonts/aileron-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"Aileron";src:url(assets/fonts/aileron-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
   @font-face{font-family:"Aileron";src:url(assets/fonts/aileron-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Work Sans";src:url(assets/fonts/work-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Work Sans";src:url(assets/fonts/work-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
   @property --r{syntax:"<length>";inherits:false;initial-value:0px}
 
@@ -33,6 +36,13 @@
     --bg:#ffffff;--surface:#ffffff;--raise:#f2f2f2;--ink:#0a0a0a;--muted:rgba(10,10,10,.6);--line:rgba(10,10,10,.12);
     --acc:#0a0a0a;--acc-text:#292d30;--on-acc:#ffffff;
     --display:"Aileron",Helvetica,Arial,sans-serif;--body:"Aileron",Helvetica,Arial,sans-serif;--label:"Aileron",Helvetica,Arial,sans-serif;
+    --r-card:0px;--r-btn:99px;--r-row:0px;--ease:cubic-bezier(.4,0,.2,1);
+    --qr-bg:#ffffff;--qr-fg:#0a0a0a;
+  }
+  html[data-skin="rule"]{
+    --bg:#ffffff;--surface:#ffffff;--raise:#f2f2f2;--ink:#0a0a0a;--muted:rgba(10,10,10,.6);--line:rgba(10,10,10,.12);
+    --acc:#0a0a0a;--acc-text:#292d30;--on-acc:#ffffff;
+    --display:"Archivo",Helvetica,Arial,sans-serif;--body:"Archivo",Helvetica,Arial,sans-serif;--label:"Archivo",Helvetica,Arial,sans-serif;
     --r-card:0px;--r-btn:99px;--r-row:0px;--ease:cubic-bezier(.4,0,.2,1);
     --qr-bg:#ffffff;--qr-fg:#0a0a0a;
   }
@@ -180,6 +190,44 @@
   [data-skin="mattio"] footer{text-align:center;color:rgba(244,244,242,.4)}
   @keyframes om-sweep{0%{background-position:150% 0}100%{background-position:-50% 0}}
   @media (prefers-reduced-motion:reduce){[data-skin="mattio"] .project::before{animation:none}}
+
+  /* Rule Components (built by .claude/make-gabriel.js) */
+  [data-skin="rule"] .bar img{height:22px;filter:brightness(0) invert(1)}
+  [data-skin="rule"] .hero::after{opacity:.45}
+  [data-skin="rule"] .eyebrow{font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  [data-skin="rule"] h1{font-size:clamp(44px,13vw,54px);font-weight:700;letter-spacing:-.026em;line-height:.95}
+  [data-skin="rule"] h1 span{display:block}
+  [data-skin="rule"] h1 .ln{opacity:.6}
+  [data-skin="rule"] h1 .ln::after{content:"."}
+  [data-skin="rule"] .tag{font-size:24px;font-weight:600;letter-spacing:-.025em}
+  [data-skin="rule"] .save{background:#fff;color:#0a0a0a;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+  [data-skin="rule"] .actions button,[data-skin="rule"] .quick a{font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;border-radius:99px}
+  [data-skin="rule"] .visit{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+  [data-skin="rule"] .sep{font-weight:600;letter-spacing:.12em}
+  html[data-skin="rule"]{--bg:#070707;--surface:#070707;--raise:rgba(255,255,255,.06);--ink:#f4f4f2;--muted:rgba(244,244,242,.6);--line:rgba(255,255,255,.13);--acc:#ffffff;--acc-text:#ffffff;--on-acc:#0a0a0a;--glow:rgba(255,255,255,.35)}
+  [data-skin="rule"] .card{background:radial-gradient(110% 55% at 50% 100svh,rgba(255,255,255,.09),transparent 62%),radial-gradient(80% 40% at 0% 140svh,rgba(150,160,175,.10),transparent 70%),var(--surface)}
+  [data-skin="rule"] .hero::before{content:"";position:absolute;z-index:3;left:-10%;right:-10%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);box-shadow:0 0 16px 3px var(--glow);pointer-events:none}
+  [data-skin="rule"] .save{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 10px 36px -8px var(--glow)}
+  [data-skin="rule"] .body{padding-top:20px}
+  [data-skin="rule"] .actions button,[data-skin="rule"] .quick a{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px -12px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  [data-skin="rule"] .actions button:hover,[data-skin="rule"] .quick a:hover{border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 22px -6px var(--glow)}
+  [data-skin="rule"] .actions svg,[data-skin="rule"] .quick svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.45))}
+  [data-skin="rule"] .project{position:relative;border:1px solid var(--line);border-radius:22px;padding:22px 18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 50%,rgba(0,0,0,.2));box-shadow:0 0 40px -20px var(--glow);overflow:hidden}
+  [data-skin="rule"] .project::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);background-size:200% 100%;animation:om-sweep 6s ease-in-out infinite}
+  [data-skin="rule"] .project::after{content:"";position:absolute;right:-70px;top:-50px;width:200px;height:200px;background:url(assets/logos/rule-mark.svg) center/contain no-repeat;filter:invert(1);opacity:.07;pointer-events:none}
+  [data-skin="rule"] .tag{background:linear-gradient(90deg,#ffffff,#b9bcc2);-webkit-background-clip:text;background-clip:text;color:transparent}
+  [data-skin="rule"] .promo{border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.035)}
+  [data-skin="rule"] .promo-code{border-color:rgba(255,255,255,.55);box-shadow:0 0 18px -6px var(--glow)}
+  [data-skin="rule"] .promo-go{box-shadow:0 8px 26px -8px var(--glow)}
+  [data-skin="rule"] .sep{color:rgba(255,255,255,.55)}
+  [data-skin="rule"] .social{border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-top:8px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+  [data-skin="rule"] .social .ic{filter:drop-shadow(0 0 5px rgba(255,255,255,.45))}
+  [data-skin="rule"] footer{text-align:center;color:rgba(244,244,242,.4)}
+  html[data-skin="rule"]{--display:"Work Sans",Helvetica,Arial,sans-serif;--body:"Archivo",Helvetica,Arial,sans-serif;--label:"Archivo",Helvetica,Arial,sans-serif;--r-card:0px;--r-btn:0px;--r-row:0px;--qr-bg:#ffffff;--qr-fg:#0a0a0a}
+  [data-skin="rule"] .bar img{height:30px}
+  [data-skin="rule"] h1{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.05em;line-height:.9}
+  [data-skin="rule"] .tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.04em}
+  [data-skin="rule"] .actions button,[data-skin="rule"] .quick a,[data-skin="rule"] .save,[data-skin="rule"] .promo,[data-skin="rule"] .social,[data-skin="rule"] .project{border-radius:0}
 
   /* ---------- Project dock ---------- */
   .dock{
@@ -336,15 +384,22 @@ const ALL_SKINS = [
       url:{pt:"https://www.officinemattio.com/pt/shop",it:"https://www.officinemattio.com/shop",en:"https://www.officinemattio.com/en/shop"},
       text:{pt:"10% de desconto na loja online da Officine Mattio",it:"10% di sconto sullo shop online Officine Mattio",en:"10% off at the Officine Mattio online shop"},
       go:{pt:"Ir à loja",it:"Vai allo shop",en:"Go to shop"} } },
+  { id:"rule", name:"Rule Components", org:"RULE Components Srl", url:"https://rulecomponents.com", host:"rulecomponents.com",
+    email:"info@rulecomponents.com", theme:"#0a0a0a",
+    image:"assets/img/retrato-gabriel-rule.webp", video:"assets/img/retrato-gabriel-rule.mp4", logo:"assets/logos/rule.svg", mark:"assets/logos/rule-mark.svg", fonts:['700 16px "Work Sans"','600 16px "Work Sans"','400 16px "Archivo"','600 16px "Archivo"'],
+    tag:{pt:"Born to Rule.",it:"Born to Rule.",en:"Born to Rule."},
+    role:{pt:"Sócio",it:"Socio",en:"Partner"},
+    desc:{pt:"Rodas de carbono, selins, fitas de guidão e pequenas peças para bikes de estrada e gravel, projetados e testados por ciclistas.",it:"Ruote in carbonio, selle, nastri manubrio e minuteria per bici da strada e gravel, progettati e collaudati da ciclisti.",en:"Carbon wheels, saddles, bar tape and small parts for road and gravel bikes, designed and tested by cyclists."},
+    title:{pt:"Sócio",it:"Socio",en:"Partner"} },
 ];
 /* A one-brand build (.claude/build-om.js) sets data-only on <html> and keeps only that skin. */
 const ONLY = document.documentElement.dataset.only || "";
 const SKINS = ONLY ? ALL_SKINS.filter(s=>s.id===ONLY) : ALL_SKINS;
 
 const UI = {
-  pt:{save:"Salvar contato",share:"Compartilhar",connect:"Conecte-se",call:"Ligar",site:"Site",scan:"Escaneie para conectar",done:"Fechar",hint:"Toque para trocar de projeto",saved:"Contato baixado. Abra o arquivo para adicionar.",copied:"Link copiado.",saveFail:"Não deu para baixar. Use o WhatsApp ou o e-mail.",portfolio:"Portfólio",closing:"Do Rio de Janeiro (021) a Cuneo.",qrFail:"Não foi possível gerar o código.",now:"Mostrando",copyCode:"Copiar cupom",codeCopied:"cupom copiado."},
-  it:{save:"Salva il contatto",share:"Condividi",connect:"Restiamo in contatto",call:"Chiama",site:"Sito",scan:"Inquadra per connetterti",done:"Chiudi",hint:"Tocca per cambiare progetto",saved:"Contatto scaricato. Aprilo per aggiungerlo.",copied:"Link copiato.",saveFail:"Download non riuscito. Usa WhatsApp o l'e-mail.",portfolio:"Portfolio",closing:"Da Rio de Janeiro (021) a Cuneo.",qrFail:"Impossibile generare il codice.",now:"Stai vedendo",copyCode:"Copia il codice",codeCopied:"codice copiato."},
-  en:{save:"Save contact",share:"Share",connect:"Connect",call:"Call",site:"Website",scan:"Scan to connect",done:"Done",hint:"Tap to switch project",saved:"Contact downloaded. Open it to add me.",copied:"Link copied.",saveFail:"Download failed. Try WhatsApp or email.",portfolio:"Portfolio",closing:"From Rio de Janeiro (021) to Cuneo.",qrFail:"Could not create the code.",now:"Now showing",copyCode:"Copy code",codeCopied:"code copied."},
+  pt:{save:"Salvar contato",share:"Compartilhar",connect:"Conecte-se",call:"Ligar",site:"Site",scan:"Escaneie para conectar",done:"Fechar",hint:"Toque para trocar de empresa",saved:"Contato baixado. Abra o arquivo para adicionar.",copied:"Link copiado.",saveFail:"Não deu para baixar. Use o WhatsApp ou o e-mail.",portfolio:"Portfólio",closing:"",qrFail:"Não foi possível gerar o código.",now:"Mostrando",copyCode:"Copiar cupom",codeCopied:"cupom copiado."},
+  it:{save:"Salva il contatto",share:"Condividi",connect:"Restiamo in contatto",call:"Chiama",site:"Sito",scan:"Inquadra per connetterti",done:"Chiudi",hint:"Tocca per cambiare azienda",saved:"Contatto scaricato. Aprilo per aggiungerlo.",copied:"Link copiato.",saveFail:"Download non riuscito. Usa WhatsApp o l'e-mail.",portfolio:"Portfolio",closing:"",qrFail:"Impossibile generare il codice.",now:"Stai vedendo",copyCode:"Copia il codice",codeCopied:"codice copiato."},
+  en:{save:"Save contact",share:"Share",connect:"Connect",call:"Call",site:"Website",scan:"Scan to connect",done:"Done",hint:"Tap to switch company",saved:"Contact downloaded. Open it to add me.",copied:"Link copied.",saveFail:"Download failed. Try WhatsApp or email.",portfolio:"Portfolio",closing:"",qrFail:"Could not create the code.",now:"Now showing",copyCode:"Copy code",codeCopied:"code copied."},
 };
 /* ========== Stop editing here ========== */
 
@@ -424,6 +479,7 @@ function render(s){
   $("socials").innerHTML = rows.map(r=>`<a class="social" href="${r.url}" target="_blank" rel="noopener"><span class="ic">${ICON[r.ic]}</span><span class="tx"><span class="name">${r.name}</span><span class="sub">${r.sub}</span></span><span class="go">${ICON.arrow}</span></a>`).join("");
 
   [...$("dock").children].forEach((b,n)=>b.setAttribute("aria-current", n===i ? "true" : "false"));
+  $("footer").textContent = `${SKINS[i].org || SKINS[i].name} · ${PERSON.city}`;
   current = s;
 }
 
@@ -452,7 +508,7 @@ setInterval(()=>{ if (!document.hidden) tryPlay(); },2000);
 $("saveLabel").textContent = t.save;
 $("shareLabel").textContent = t.share;
 $("sepLabel").textContent = t.connect;
-$("footer").textContent = ONLY ? `${SKINS[0].org || SKINS[0].name} · ${PERSON.city}` : t.closing;
+$("footer").textContent = `${SKINS[0].org || SKINS[0].name} · ${PERSON.city}`;
 if (SKINS.length < 2){ $("dock").hidden = true; $("hint").hidden = true; $("count").hidden = true; hideHint.done = true; }
 $("qrTitle").textContent = t.scan;
 $("qrClose").textContent = t.done;
@@ -464,11 +520,20 @@ $("dock").innerHTML = SKINS.map(s=>`<button type="button" aria-label="${s.name}"
 
 /* ---------- Transitions: each project enters with its own gesture ---------- */
 const box = () => ({w:innerWidth, h:innerHeight, R:Math.hypot(innerWidth,innerHeight)});
-const EASE = { mattio:"cubic-bezier(.7,0,.2,1)" };
+const EASE = { mattio:"cubic-bezier(.7,0,.2,1)", rule:"cubic-bezier(.76,0,.24,1)" };
 const css = o => Object.entries(o).map(([k,v])=>`${k}:${v}`).join(";");
 
 /* Each builder returns layers (bottom to top) with enter and exit keyframes. */
 const GESTURES = {
+  /* The three bars of the E in the RULE logo sweep in, one after the other */
+  rule:() => ({
+    logoColor:"#fff", logo:"assets/logos/rule-word.svg",
+    layers:[0,1,2].map(i=>({
+      style:css({left:"0",right:"0",top:(i*33.34)+"%",height:"33.4%",background:i===1?"#1b1d1b":"#0a0a0a"}),
+      enter:[{transform:"translateX(100%)"},{transform:"translateX(100%)",offset:i*.15},{transform:"translateX(0)"}],
+      exit:[{transform:"translateX(0)"},{transform:"translateX(0)",offset:i*.15},{transform:"translateX(-100%)"}],
+    })),
+  }),
   /* An iris, after the eye on the site's home page: it opens from the centre and closes back into it */
   mattio:() => {
     const {w,h,R} = box(), x = w/2, y = h/2;
