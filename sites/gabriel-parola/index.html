@@ -160,7 +160,7 @@
   [data-skin="mattio"] .eyebrow{font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
   [data-skin="mattio"] h1{font-size:clamp(44px,13vw,54px);font-weight:700;letter-spacing:-.026em;line-height:.95}
   [data-skin="mattio"] h1 span{display:block}
-  [data-skin="mattio"] h1 .ln{opacity:.6}
+  [data-skin="mattio"] h1 .ln{opacity:1;color:#a9adb3}
   [data-skin="mattio"] h1 .ln::after{content:"."}
   [data-skin="mattio"] .tag{font-size:24px;font-weight:600;letter-spacing:-.025em}
   [data-skin="mattio"] .save{background:#fff;color:#0a0a0a;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
@@ -197,7 +197,7 @@
   [data-skin="rule"] .eyebrow{font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
   [data-skin="rule"] h1{font-size:clamp(44px,13vw,54px);font-weight:700;letter-spacing:-.026em;line-height:.95}
   [data-skin="rule"] h1 span{display:block}
-  [data-skin="rule"] h1 .ln{opacity:.6}
+  [data-skin="rule"] h1 .ln{opacity:1;color:#a9adb3}
   [data-skin="rule"] h1 .ln::after{content:"."}
   [data-skin="rule"] .tag{font-size:24px;font-weight:600;letter-spacing:-.025em}
   [data-skin="rule"] .save{background:#fff;color:#0a0a0a;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
@@ -228,6 +228,8 @@
   [data-skin="rule"] h1{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.05em;line-height:.9}
   [data-skin="rule"] .tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.04em}
   [data-skin="rule"] .actions button,[data-skin="rule"] .quick a,[data-skin="rule"] .save,[data-skin="rule"] .promo,[data-skin="rule"] .social,[data-skin="rule"] .project{border-radius:0}
+  [data-skin="rule"] .dock{border-radius:99px}
+  [data-skin="rule"] .dock button{border-radius:99px}
 
   /* ---------- Project dock ---------- */
   .dock{
@@ -525,15 +527,22 @@ const css = o => Object.entries(o).map(([k,v])=>`${k}:${v}`).join(";");
 
 /* Each builder returns layers (bottom to top) with enter and exit keyframes. */
 const GESTURES = {
-  /* The three bars of the E in the RULE logo sweep in, one after the other */
-  rule:() => ({
-    logoColor:"#fff", logo:"assets/logos/rule-word.svg",
-    layers:[0,1,2].map(i=>({
-      style:css({left:"0",right:"0",top:(i*33.34)+"%",height:"33.4%",background:i===1?"#1b1d1b":"#0a0a0a"}),
-      enter:[{transform:"translateX(100%)"},{transform:"translateX(100%)",offset:i*.15},{transform:"translateX(0)"}],
-      exit:[{transform:"translateX(0)"},{transform:"translateX(0)",offset:i*.15},{transform:"translateX(-100%)"}],
-    })),
-  }),
+  /* Zoom out from the E: the screen starts as the three white bars of the E, then pulls back to show RULE, and dives back in on exit */
+  rule:() => {
+    const {w,h} = box(), lw = Math.min(w*.58,240), d = lw*.402, S = Math.max(h/(lw*.248*.95), w/(lw*.194)) ;
+    const word = `position:absolute;left:50%;top:50%;width:${lw}px;height:${lw/4.034}px;background:#fff;-webkit-mask:url(assets/logos/rule-word.svg) center/contain no-repeat;mask:url(assets/logos/rule-word.svg) center/contain no-repeat;transform-origin:90.3% 50%`;
+    const at = (k) => `translate(-50%,-50%) translateX(${-d*k}px) scale(${1+(S-1)*k})`;
+    return {
+      logoColor:"transparent", logo:"assets/logos/rule-mark.svg",
+      layers:[
+        { style:css({inset:"0",background:"#0a0a0a"}), dur:260,
+          enter:[{opacity:0},{opacity:1}], exit:[{opacity:1},{opacity:1,offset:.45},{opacity:0}] },
+        { style:"inset:0", html:`<div style="${word}"></div>`, dur:900, inner:true,
+          enter:[{transform:at(1),opacity:1},{transform:at(1),offset:.12},{transform:at(0)}],
+          exit:[{transform:at(0),opacity:1},{transform:at(1),opacity:1,offset:.8},{transform:at(1),opacity:0}] },
+      ],
+    };
+  },
   /* An iris, after the eye on the site's home page: it opens from the centre and closes back into it */
   mattio:() => {
     const {w,h,R} = box(), x = w/2, y = h/2;
@@ -607,7 +616,7 @@ async function runGesture(next, origin){
 
   const ready = Promise.race([assetsFor(next), wait(700)]);
   await Promise.all(g.layers.map((l,i)=>
-    settled(els[i].animate(l.enter,{duration:IN,delay:i*STEP,easing,fill:"both"}), IN+i*STEP)));
+    settled((l.inner?els[i].firstElementChild:els[i]).animate(l.enter,{duration:l.dur||IN,delay:i*STEP,easing,fill:"both"}), (l.dur||IN)+i*STEP)));
   logo.animate([{opacity:0},{opacity:1}],{duration:220,fill:"forwards"});
 
   await ready;
@@ -619,7 +628,7 @@ async function runGesture(next, origin){
   revealContent(easing);
   const last = g.layers.length-1;
   await Promise.all(g.layers.map((l,i)=>
-    settled(els[i].animate(l.exit,{duration:OUT,delay:(last-i)*STEP,easing,fill:"both"}), OUT+(last-i)*STEP)));
+    settled((l.inner?els[i].firstElementChild:els[i]).animate(l.exit,{duration:l.dur||OUT,delay:(last-i)*STEP,easing,fill:"both"}), (l.dur||OUT)+(last-i)*STEP)));
 
   wipe.classList.remove("on");
   wipe.innerHTML = "";
