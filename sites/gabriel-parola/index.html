@@ -297,9 +297,13 @@
     @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07)}}
   }
 
-  .hero,.hero[class]{height:auto;min-height:0;aspect-ratio:2/3}
-  .media img,.media video{object-position:50% 0}
-  .over{padding-bottom:22px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.85) 60%,var(--bg) 100%)}
+  .hero,.hero[class]{height:calc(100svh - 92px);min-height:468px}
+  .media{bottom:auto;height:100svh;min-height:560px}
+  .over{padding-bottom:22px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 30%,rgba(0,0,0,.85) 65%,var(--bg) 100%)}
+  @media (min-width:520px){
+    .hero,.hero[class]{height:calc(min(782px,calc(100svh - 120px)) - 92px)}
+    .media{height:min(782px,calc(100svh - 120px))}
+  }
   </style>
 </head>
 <body>
