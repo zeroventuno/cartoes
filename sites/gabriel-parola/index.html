@@ -296,7 +296,11 @@
     .media img{transform-origin:50% 30%;animation:drift 16s ease-in-out infinite alternate}
     @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07)}}
   }
-</style>
+
+  .hero,.hero[class]{height:auto;min-height:0;aspect-ratio:2/3}
+  .media img,.media video{object-position:50% 0}
+  .over{padding-bottom:22px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.85) 60%,var(--bg) 100%)}
+  </style>
 </head>
 <body>
   <div class="fx" aria-hidden="true"></div>
